@@ -105,3 +105,6 @@ class CriticalHitException(CombatException):
     def show_message(self):
         print("Нанесён критический урон!")
 
+class InvalidHealException(CombatException):
+    def show_message(self):
+        print("Нельзя захилить не активного существа")
