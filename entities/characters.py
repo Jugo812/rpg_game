@@ -1,6 +1,6 @@
 from __future__ import annotations
 from abc import ABC, abstractmethod
-from core.exceptions import (LoseExceprion, InvalidTargetException, InvalidHealException, AbilityOnCooldownException)
+from core.exceptions import (LoseExceprion, InvalidTargetException, InvalidHealException, AbilityOnCooldownException, NegativeValueError)
 import random
 
 
@@ -135,3 +135,11 @@ class Assassin(Hero):
 
     def special(self, target: Character):
         return self.backstab(target)
+
+class Wizard(Hero, ABC):
+    def spend_mana(self, cost: int):
+        if cost < 0:
+            raise NegativeValueError
+        if self._current_mana < cost:
+            raise NotEnoughManaError
+        self._current_mana -= cost    

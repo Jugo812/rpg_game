@@ -108,3 +108,7 @@ class CriticalHitException(CombatException):
 class InvalidHealException(CombatException):
     def show_message(self):
         print("Нельзя захилить не активного существа")
+
+class NotEnoughManaError(CombatException):
+    def show_message(self):
+        print("Не хватает маны")
